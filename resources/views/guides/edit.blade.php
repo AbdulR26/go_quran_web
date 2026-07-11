@@ -3,6 +3,9 @@
 @section('title', 'Edit Panduan: ' . $guide->title)
 
 @section('styles')
+<!-- Summernote Lite CSS -->
+<link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.css" rel="stylesheet">
+
 <style>
     .form-container {
         display: grid;
@@ -52,6 +55,26 @@
     .form-textarea {
         resize: vertical;
         min-height: 110px;
+    }
+
+    /* Summernote Custom Styling */
+    .note-editor.note-frame {
+        border: 1px solid var(--border-color) !important;
+        border-radius: 12px !important;
+        overflow: hidden !important;
+        background-color: var(--white) !important;
+        box-shadow: none !important;
+    }
+    .note-toolbar {
+        background-color: #f8fafc !important;
+        border-bottom: 1px solid var(--border-color) !important;
+        padding: 8px 12px !important;
+    }
+    .note-editable {
+        background-color: var(--white) !important;
+        color: var(--text-dark) !important;
+        font-family: 'Outfit', sans-serif !important;
+        font-size: 14.5px !important;
     }
 
     /* Premium iOS Capsules Tabs System */
@@ -241,6 +264,22 @@
     .step-card:hover {
         box-shadow: 0 10px 20px -8px rgba(0,0,0,0.06);
     }
+
+    /* Dynamic Step Border & Header Colors */
+    #steps-list .step-card:nth-child(5n+1) { border-left-color: #6366f1; }
+    #steps-list .step-card:nth-child(5n+1) h5 { color: #6366f1 !important; }
+
+    #steps-list .step-card:nth-child(5n+2) { border-left-color: #10b981; }
+    #steps-list .step-card:nth-child(5n+2) h5 { color: #10b981 !important; }
+
+    #steps-list .step-card:nth-child(5n+3) { border-left-color: #f59e0b; }
+    #steps-list .step-card:nth-child(5n+3) h5 { color: #f59e0b !important; }
+
+    #steps-list .step-card:nth-child(5n+4) { border-left-color: #ec4899; }
+    #steps-list .step-card:nth-child(5n+4) h5 { color: #ec4899 !important; }
+
+    #steps-list .step-card:nth-child(5n) { border-left-color: #06b6d4; }
+    #steps-list .step-card:nth-child(5n) h5 { color: #06b6d4 !important; }
 
     .drag-handle {
         cursor: move;
@@ -565,6 +604,8 @@
 <!-- jQuery & SweetAlert2 -->
 <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<!-- Summernote Lite JS -->
+<script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.js"></script>
 <!-- Sortable.js for Drag-and-Drop Step ordering -->
 <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
 
@@ -727,7 +768,6 @@
             </div>
         `;
 
-        const container = document.getElementById('steps-list');
         container.insertAdjacentHTML('beforeend', cardHtml);
         stepIndex++;
         updateStepNumbers();
@@ -770,6 +810,39 @@
         if ($('#steps-list .step-card').length === 0) {
             addStepCard();
         }
+
+        // Initialize Summernote Lite (MS Word-like)
+        const summernoteConfig = {
+            tabsize: 2,
+            toolbar: [
+                ['style', ['style']],
+                ['font', ['bold', 'italic', 'underline', 'clear']],
+                ['color', ['color']],
+                ['para', ['ul', 'ol', 'paragraph']],
+                ['table', ['table']],
+                ['insert', ['link', 'picture', 'video', 'hr']],
+                ['view', ['fullscreen', 'codeview', 'help']]
+            ]
+        };
+
+        $('#shortDescription').summernote(Object.assign({}, summernoteConfig, { height: 120 }));
+        $('#description').summernote(Object.assign({}, summernoteConfig, { height: 280 }));
+        $('#benefits').summernote(Object.assign({}, summernoteConfig, { height: 160 }));
+        $('#dalil').summernote(Object.assign({}, summernoteConfig, { height: 160 }));
+
+        // Switch to the correct tab if validation fails on form submit
+        $('form').on('submit', function(e) {
+            if (!this.checkValidity()) {
+                const invalidElement = $(this).find(':invalid').first();
+                if (invalidElement.length > 0) {
+                    const tabContent = invalidElement.closest('.tab-content');
+                    if (tabContent.length > 0) {
+                        const tabId = tabContent.attr('id');
+                        switchTab(tabId);
+                    }
+                }
+            }
+        });
     });
 </script>
 @endsection

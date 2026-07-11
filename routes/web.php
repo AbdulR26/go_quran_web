@@ -6,11 +6,14 @@ use App\Http\Controllers\Web\CategoryController;
 use App\Http\Controllers\Web\ArticleController;
 use App\Http\Controllers\Web\GuideController;
 use App\Http\Controllers\Web\ActivityLogController;
+use App\Http\Controllers\Web\UserController;
 
-// Redirect home to login
-Route::get('/', function () {
-    return redirect()->route('login');
-});
+use App\Http\Controllers\Web\LandingController;
+
+// Public Guest Portal & Landing Page
+Route::get('/', [LandingController::class, 'index'])->name('landing');
+Route::get('/read/articles/{slug}', [LandingController::class, 'showArticle'])->name('public.articles.show');
+Route::get('/read/guides/{id}', [LandingController::class, 'showGuide'])->name('public.guides.show');
 
 // Authentication routes
 Route::middleware('guest')->group(function () {
@@ -44,4 +47,7 @@ Route::middleware('auth')->group(function () {
     Route::get('activity-logs', [ActivityLogController::class, 'index'])
         ->name('activity-logs.index')
         ->middleware('role:admin');
+
+    // Manajemen Pengguna
+    Route::resource('users', UserController::class)->middleware('role:admin');
 });

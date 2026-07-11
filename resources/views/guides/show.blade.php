@@ -90,7 +90,7 @@
         left: 21px;
         bottom: 20px;
         width: 3px;
-        background: linear-gradient(to bottom, #6366f1, #a855f7);
+        background: #e2e8f0;
         border-radius: 4px;
     }
 
@@ -104,7 +104,6 @@
         width: 44px;
         height: 44px;
         border-radius: 50%;
-        background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
         color: white;
         display: flex;
         align-items: center;
@@ -112,7 +111,6 @@
         font-weight: 800;
         font-size: 16px;
         flex-shrink: 0;
-        box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
         z-index: 2;
         border: 3px solid white;
     }
@@ -146,9 +144,50 @@
         padding: 14px 20px;
         background-color: #f8fafc;
         border-radius: 12px;
-        border-right: 5px solid #6366f1;
         box-shadow: inset 0 2px 4px rgba(0,0,0,0.01);
+        border-right: 5px solid transparent;
     }
+
+    /* Dynamic Steps Timeline Coloring */
+    /* Step 1, 6, 11 - Indigo */
+    .step-item:nth-child(5n+1) .step-number-node {
+        background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+        box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+    }
+    .step-item:nth-child(5n+1) h4 { color: #6366f1 !important; }
+    .step-item:nth-child(5n+1) .arabic-text { border-right-color: #6366f1; }
+
+    /* Step 2, 7, 12 - Emerald */
+    .step-item:nth-child(5n+2) .step-number-node {
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    }
+    .step-item:nth-child(5n+2) h4 { color: #10b981 !important; }
+    .step-item:nth-child(5n+2) .arabic-text { border-right-color: #10b981; }
+
+    /* Step 3, 8, 13 - Amber */
+    .step-item:nth-child(5n+3) .step-number-node {
+        background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+    }
+    .step-item:nth-child(5n+3) h4 { color: #f59e0b !important; }
+    .step-item:nth-child(5n+3) .arabic-text { border-right-color: #f59e0b; }
+
+    /* Step 4, 9, 14 - Rose */
+    .step-item:nth-child(5n+4) .step-number-node {
+        background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+        box-shadow: 0 4px 12px rgba(236, 72, 153, 0.3);
+    }
+    .step-item:nth-child(5n+4) h4 { color: #ec4899 !important; }
+    .step-item:nth-child(5n+4) .arabic-text { border-right-color: #ec4899; }
+
+    /* Step 5, 10, 15 - Cyan */
+    .step-item:nth-child(5n) .step-number-node {
+        background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+        box-shadow: 0 4px 12px rgba(6, 182, 212, 0.3);
+    }
+    .step-item:nth-child(5n) h4 { color: #06b6d4 !important; }
+    .step-item:nth-child(5n) .arabic-text { border-right-color: #06b6d4; }
 
     .latin-text {
         font-style: italic;

@@ -130,7 +130,11 @@ class GuideController extends Controller
      */
     public function store(StoreGuideRequest $request): RedirectResponse
     {
-        $this->guideRepository->create($request->validated());
+        $guide = $this->guideRepository->create($request->validated());
+
+        if ($guide->status === 'draft') {
+            return redirect()->route('guides.edit', $guide->id)->with('success', 'Panduan berhasil dibuat sebagai draf.');
+        }
 
         return redirect()->route('guides.index')->with('success', 'Panduan berhasil dibuat.');
     }
@@ -170,7 +174,11 @@ class GuideController extends Controller
     {
         $guide = Guide::findOrFail($id);
         
-        $this->guideRepository->update($guide, $request->validated());
+        $guide = $this->guideRepository->update($guide, $request->validated());
+
+        if ($guide->status === 'draft') {
+            return redirect()->route('guides.edit', $guide->id)->with('success', 'Panduan berhasil diperbarui sebagai draf.');
+        }
 
         return redirect()->route('guides.index')->with('success', 'Panduan berhasil diperbarui.');
     }

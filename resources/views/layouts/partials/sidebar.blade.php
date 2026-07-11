@@ -23,7 +23,7 @@
             @if(auth()->user()->hasRole('admin'))
                 <li class="nav-title">Administrator</li>
                 <li class="nav-item">
-                    <a href="#" class="nav-link">
+                    <a href="{{ route('users.index') }}" class="nav-link {{ Route::is('users.*') ? 'active' : '' }}">
                         <i class="bi bi-people"></i>
                         <span>Manajemen Pengguna</span>
                     </a>
